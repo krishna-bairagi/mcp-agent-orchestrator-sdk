@@ -9,6 +9,25 @@ A lightweight, **zero-dependency**, async-ready Python SDK for orchestrating **M
 
 Built for real-world LLM & LangGraph/agentic deployments where untrusted model-generated tool calls must pass strict **JSON Schema validation**, **prompt-injection & path-traversal sanitization**, **turn/cost/concurrency budgets**, **token-bucket rate limits**, **per-tool circuit breakers with automatic fallback routing**, **exponential-backoff retries**, and **OpenTelemetry (OTLP/W3C `traceparent`) observability** — without requiring external daemons or heavyweight runtime dependencies.
 
+<p align="center">
+  <img src="assets/demo.gif" alt="MCP Agent Orchestrator SDK 50-turn multi-agent simulation demo" width="900" />
+</p>
+
+## One-Command Try & Install
+
+Run the 50-turn multi-agent simulation immediately with [`uvx`](https://docs.astral.sh/uv/) (zero clone required):
+
+```bash
+uvx --from git+https://github.com/krishna-bairagi/mcp-agent-orchestrator-sdk.git mcp-orchestrator
+```
+
+Or install directly via `pip`:
+
+```bash
+pip install git+https://github.com/krishna-bairagi/mcp-agent-orchestrator-sdk.git
+mcp-orchestrator
+```
+
 ---
 
 ## Architecture
