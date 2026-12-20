@@ -75,6 +75,7 @@ class RetryPolicy:
     jitter_ratio: float = 0.0
     retryable_exceptions: tuple[type[BaseException], ...] = (
         TimeoutError,
+        asyncio.TimeoutError,
         ConnectionError,
         OSError,
         RuntimeError,
@@ -525,7 +526,7 @@ class MCPAgentRouter:
 
         try:
             return await asyncio.wait_for(_call(), timeout=timeout_seconds)
-        except TimeoutError as exc:
+        except (TimeoutError, asyncio.TimeoutError) as exc:
             raise MCPToolTimeoutError(entry.spec.qualified_name, timeout_seconds) from exc
 
     async def call_tool_async(
