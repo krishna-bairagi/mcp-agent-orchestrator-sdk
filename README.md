@@ -120,6 +120,7 @@ router = MCPAgentRouter(
     ),
 )
 
+
 @router.tool(
     name="billing_quote",
     server="payments",
@@ -140,6 +141,7 @@ router = MCPAgentRouter(
 async def billing_quote(account_id: str, units: int) -> dict:
     return {"source": "live", "account_id": account_id, "total_usd": round(units * 0.04, 2)}
 
+
 @router.tool(
     name="cached_quote",
     server="payments",
@@ -157,6 +159,7 @@ async def billing_quote(account_id: str, units: int) -> dict:
 )
 async def cached_quote(account_id: str, units: int) -> dict:
     return {"source": "cache", "account_id": account_id, "total_usd": round(units * 0.04, 2)}
+
 
 async def main() -> None:
     # 1. Capability-based BM25 tool discovery
@@ -184,6 +187,7 @@ async def main() -> None:
     )
     assert rpc_response is not None
     print("Registered tools:", [t["name"] for t in rpc_response.result["tools"]])
+
 
 asyncio.run(main())
 ```
